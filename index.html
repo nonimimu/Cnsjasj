@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NongP Payment</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Prompt', sans-serif;
+            background-color: #f0f9ff;
+            background-image: radial-gradient(circle at 50% 50%, #ffffff 0%, #e0f2fe 100%);
+            background-attachment: fixed;
+        }
+        .bounce-hover:hover {
+            transform: translateY(-3px);
+            transition: all 0.3s ease;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 15px 35px -5px rgba(14, 165, 233, 0.08);
+        }
+    </style>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="min-h-screen flex flex-col items-center py-12 px-4 text-slate-600 relative overflow-x-hidden">
+
+    <div id="toast" class="fixed top-6 left-1/2 transform -translate-x-1/2 bg-brand-600 text-white px-8 py-4 rounded-full shadow-2xl transition-all duration-300 opacity-0 -translate-y-4 pointer-events-none z-50 flex items-center gap-2 font-bold text-base">
+        คัดลอกสำเร็จแล้ว
+    </div>
+
+    <div class="relative z-10 mb-10 flex items-center justify-center gap-3 mt-4 text-brand-600">
+        <h1 class="text-3xl md:text-4xl font-bold tracking-tight">
+            NongP Shop
+        </h1>
+    </div>
+
+    <div class="max-w-md w-full relative z-10">
+        
+        <div class="glass-card px-8 pb-10 pt-10 rounded-[32px] border border-white relative z-10">
+            
+            <div class="space-y-8 relative z-10">
+                <div class="text-center space-y-3">
+                    <h2 class="text-2xl font-bold text-brand-600">โอนค่าขนมตรงนี้คับ</h2>
+                    <p class="text-lg font-medium text-slate-500">
+                        ชื่อบัญชี <span class="text-brand-500 font-bold">Pattarapa M.</span>
+                    </p>
+                </div>
+
+                <div class="space-y-4">
+                    
+                    <div class="bg-brand-50/50 rounded-[24px] p-5 flex items-center justify-between border border-brand-100 transition-all">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-white rounded-2xl flex items-center justify-center text-green-600 font-bold text-xl border border-green-100 shadow-sm">K</div>
+                            <div>
+                                <div class="text-[11px] text-slate-400 font-bold uppercase tracking-widest mb-1">Kasikorn Bank</div>
+                                <div class="font-bold tracking-wider text-slate-700 text-xl">196-8-10864-2</div>
+                            </div>
+                        </div>
+                        <button onclick="copyText('1968108642', this)" class="bounce-hover bg-brand-500 hover:bg-brand-600 text-white text-xs font-bold px-5 py-3 rounded-xl transition-all shadow-md">
+                            คัดลอก
+                        </button>
+                    </div>
+
+                    <div class="bg-brand-50/50 rounded-[24px] p-5 flex items-center justify-between border border-brand-100 transition-all">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-white rounded-2xl flex items-center justify-center text-orange-500 font-bold text-xl border border-orange-100 shadow-sm">W</div>
+                            <div>
+                                <div class="text-[11px] text-slate-400 font-bold uppercase tracking-widest mb-1">TrueMoney Wallet</div>
+                                <div class="font-bold tracking-wider text-slate-700 text-xl">089-665-3534</div>
+                            </div>
+                        </div>
+                        <button onclick="copyText('0896653534', this)" class="bounce-hover bg-brand-500 hover:bg-brand-600 text-white text-xs font-bold px-5 py-3 rounded-xl transition-all shadow-md">
+                            คัดลอก
+                        </button>
+                    </div>
+
+                    <div class="bg-brand-50/50 rounded-[24px] p-5 flex items-center justify-between border border-dashed border-brand-300 transition-all">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-white rounded-2xl flex items-center justify-center text-brand-500 font-bold text-xl border border-brand-100 shadow-sm">📝</div>
+                            <div>
+                                <div class="text-[11px] text-slate-400 font-bold uppercase tracking-widest mb-1">โน๊ตสลิป (Copy ไปแปะได้เลย)</div>
+                                <div class="font-bold tracking-tight text-slate-600 text-sm italic">ใช้บริการกับ FB : Pzrxnus Ps</div>
+                            </div>
+                        </div>
+                        <button onclick="copyText('ใช้บริการกับ FB : Pzrxnus Ps', this)" class="bounce-hover bg-brand-400 hover:bg-brand-500 text-white text-xs font-bold px-5 py-3 rounded-xl transition-all shadow-md">
+                            คัดลอก
+                        </button>
+                    </div>
+
+                </div>
+
+                <div class="text-center px-4">
+                    <p class="text-sm text-slate-400 font-normal leading-relaxed">
+                        โอนแล้วรบกวนโน๊ตสลิปและแจ้งสลิปทุกครั้งนะคะ
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3 pt-2">
+                    <a href="https://www.facebook.com/share/1DuzYzx7yN/?mibextid=wwXIfr" target="_blank" class="flex items-center justify-center py-3 px-4 bg-white rounded-xl border border-slate-100 text-xs hover:bg-brand-50 transition-all text-slate-500 font-bold shadow-sm">
+                        Facebook
+                    </a>
+                    <a href="https://lin.ee/yF0ss7c" target="_blank" class="flex items-center justify-center py-3 px-4 bg-white rounded-xl border border-slate-100 text-xs hover:bg-brand-50 transition-all text-slate-500 font-bold shadow-sm">
+                        Line
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function copyText(text, buttonElement) {
+            const textArea = document.createElement("textarea");
+            textArea.value = text;
+            textArea.style.position = "fixed";
+            textArea.style.left = "-9999px";
+            document.body.appendChild(textArea);
+            textArea.select();
+
+            try {
+                document.execCommand('copy');
+                showToast();
+                const originalText = buttonElement.innerHTML;
+                buttonElement.innerHTML = '✔';
+                
+                setTimeout(() => {
+                    buttonElement.innerHTML = originalText;
+                }, 2000);
+            } catch (err) {
+                console.error('คัดลอกไม่สำเร็จ', err);
+            }
+            document.body.removeChild(textArea);
+        }
+
+        function showToast() {
+            const toast = document.getElementById('toast');
+            toast.classList.remove('opacity-0', '-translate-y-4');
+            toast.classList.add('opacity-100', 'translate-y-0');
+            setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', '-translate-y-4');
+            }, 2500);
+        }
+    </script>
+</body>
+</html>
